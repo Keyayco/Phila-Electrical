@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Phila Electrical Pty (LTD) — Licensed electrician in Cambridge Village, KuGompo City. Professional, reliable electrical services. Call 071 726 5803." />
+  <meta property="og:title" content="Phila Electrical Pty (LTD) — Licensed Electrician" />
+  <meta property="og:description" content="5-star rated electrician in KuGompo City. Fast, professional, reliable." />
+  <title>Phila Electrical Pty (LTD) — Licensed Electrician</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d1117;
+      --bg-card: #13181f;
+      --bg-alt: #111520;
+      --border: #1e2433;
+      --border-hover: rgba(251,191,36,0.4);
+      --yellow: #fbbf24;
+      --yellow-dark: #d97706;
+      --yellow-bg: rgba(251,191,36,0.08);
+      --text: #f0ead8;
+      --text-muted: #6b7280;
+      --text-sub: #9ca3af;
+      --white: #ffffff;
+      --green: #4ade80;
+      --radius: 1rem;
+      --radius-xl: 1.5rem;
+      --radius-full: 999px;
+      --font: 'Inter', sans-serif;
+      --font-display: 'Montserrat', sans-serif;
+      --transition: 0.3s ease;
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── UTILITIES ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .text-yellow { color: var(--yellow); }
+    .font-display { font-family: var(--font-display); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+    .d5 { transition-delay: 0.5s; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes pulse-yellow {
+      0%,100% { box-shadow: 0 0 0 0 rgba(251,191,36,0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(251,191,36,0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .float { animation: float 4s ease-in-out infinite; }
+    .pulse-dot { animation: pulse 1.5s ease infinite; }
+
+    .hero-text {
+      background: linear-gradient(90deg, #fbbf24, #ffffff, #f59e0b, #fbbf24);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-divider {
+      display: inline-block;
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, #fbbf24, #d97706);
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.25rem 0;
+      transition: all var(--transition);
+    }
+    nav.scrolled {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10,13,20,0.88);
+      border-bottom: 1px solid rgba(251,191,36,0.15);
+      padding: 0.75rem 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-logo-img {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--yellow);
+      box-shadow: 0 0 20px rgba(251,191,36,0.3);
+      object-fit: cover;
+      overflow: hidden;
+    }
+    .nav-logo-text { font-weight: 700; color: var(--white); font-size: 1.05rem; }
+    .nav-logo-text span { color: var(--yellow); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { color: #d1d5db; font-size: 0.875rem; font-weight: 500; transition: color var(--transition); }
+    .nav-links a:hover { color: var(--yellow); }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--yellow);
+      color: #111;
+      font-weight: 700;
+      padding: 0.625rem 1.4rem;
+      border-radius: var(--radius-full);
+      font-size: 0.875rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: pulse-yellow 2.5s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    .btn-cta:hover::before { transform: translateX(0); }
+    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(251,191,36,0.5); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all var(--transition); border-radius: 2px; }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      backdrop-filter: blur(16px);
+      background: rgba(10,13,20,0.95);
+      border-top: 1px solid rgba(251,191,36,0.15);
+    }
+    .mobile-menu a { color: #e5e7eb; font-weight: 500; font-size: 1rem; }
+    .mobile-menu a:hover { color: var(--yellow); }
+    .mobile-menu .btn-full {
+      background: var(--yellow);
+      color: #111;
+      font-weight: 700;
+      padding: 0.875rem;
+      border-radius: var(--radius-full);
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      height: 130%;
+      will-change: transform;
+    }
+    .hero-bg-base {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #070a10 0%, #0d1117 50%, #0f131c 100%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background-image:
+        linear-gradient(rgba(251,191,36,0.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(251,191,36,0.6) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-glow1 {
+      position: absolute;
+      top: 33%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: rgba(251,191,36,0.06);
+      filter: blur(100px);
+    }
+    .hero-glow2 {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      background: rgba(251,146,36,0.04);
+      filter: blur(80px);
+    }
+    .hero-glow3 {
+      position: absolute;
+      top: 0; right: 0;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(30,58,138,0.15);
+      filter: blur(80px);
+    }
+    .hero-img-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-img-overlay img {
+      width: auto;
+      max-width: 55vw;
+      height: 90vh;
+      object-fit: cover;
+      opacity: 0.1;
+      filter: saturate(0) contrast(1.5);
+      user-select: none;
+    }
+    .hero-img-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #0d1117 30%, rgba(13,17,23,0.6) 60%, transparent 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 9rem 0 5rem;
+    }
+    .hero-inner { max-width: 720px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      background: rgba(251,191,36,0.12);
+      border: 1px solid rgba(251,191,36,0.28);
+      border-radius: var(--radius-full);
+      padding: 0.45rem 1.1rem;
+      margin-bottom: 2rem;
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--yellow);
+      animation: pulse 1.5s ease infinite;
+    }
+    .hero-badge span { color: var(--yellow); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; }
+    .hero-h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1; margin-bottom: 1.5rem; }
+    .hero-p { color: #9ca3af; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.7; max-width: 540px; margin-bottom: 2.5rem; }
+    .hero-p em { color: var(--yellow); font-style: normal; font-weight: 600; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--white);
+      font-weight: 600;
+      padding: 1rem 2rem;
+      border-radius: var(--radius-full);
+      font-size: 1rem;
+      transition: all var(--transition);
+    }
+    .btn-outline:hover { border-color: rgba(251,191,36,0.5); background: rgba(251,191,36,0.08); }
+    .btn-cta-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      background: var(--yellow);
+      color: #111;
+      font-weight: 700;
+      padding: 1rem 2rem;
+      border-radius: var(--radius-full);
+      font-size: 1rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: pulse-yellow 2.5s ease infinite;
+    }
+    .btn-cta-lg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      transform: translateX(-100%);
+      transition: transform 0.3s;
+    }
+    .btn-cta-lg:hover::before { transform: translateX(0); }
+    .btn-cta-lg:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(251,191,36,0.5); }
+    .hero-stats { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .stat { }
+    .stat-num { font-family: var(--font-display); font-weight: 900; font-size: 1.6rem; color: var(--yellow); line-height: 1; }
+    .stat-lbl { color: #6b7280; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
+    .stat-divider { width: 1px; height: 36px; background: rgba(255,255,255,0.1); }
+    .hero-stars { display: flex; gap: 1px; color: var(--yellow); font-size: 1.2rem; }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.375rem;
+      color: #4b5563;
+      z-index: 2;
+    }
+    .scroll-indicator span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(251,191,36,0.5), transparent);
+      animation: pulse 1.5s ease infinite;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 0; }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--yellow);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    .section-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; color: var(--white); }
+    .section-sub { color: #9ca3af; font-size: 1.1rem; line-height: 1.7; margin-top: 1rem; max-width: 560px; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-header .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ── SERVICES ── */
+    #services { background: #0a0d14; position: relative; overflow: hidden; }
+    .services-glow {
+      position: absolute;
+      top: 0; right: 0;
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      background: rgba(251,191,36,0.04);
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(251,191,36,0.12);
+      border-color: rgba(251,191,36,0.4);
+    }
+    .service-icon {
+      width: 56px; height: 56px;
+      border-radius: 0.875rem;
+      background: rgba(251,191,36,0.1);
+      border: 1px solid rgba(251,191,36,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow);
+      margin-bottom: 1.25rem;
+    }
+    .service-icon svg { width: 26px; height: 26px; }
+    .service-card h3 { color: var(--white); font-weight: 700; font-size: 1.125rem; margin-bottom: 0.75rem; }
+    .service-card p { color: #6b7280; font-size: 0.9rem; line-height: 1.7; }
+
+    /* ── ABOUT ── */
+    #about { background: #0e1218; position: relative; overflow: hidden; }
+    .about-dots {
+      position: absolute;
+      inset: 0;
+      opacity: 0.025;
+      background-image: radial-gradient(rgba(251,191,36,0.8) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; }
+    .about-img-wrap { position: relative; border-radius: var(--radius-xl); overflow: hidden; }
+    .about-img-wrap img { width: 100%; height: 340px; object-fit: cover; }
+    .about-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,13,20,0.8) 0%, rgba(120,80,0,0.1) 50%, transparent 100%); }
+    .about-img-badge {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+      background: rgba(10,13,20,0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(251,191,36,0.25);
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .about-img-badge .stars { display: flex; color: var(--yellow); font-size: 1.25rem; }
+    .about-img-badge .badge-text strong { color: var(--white); font-weight: 700; font-size: 0.875rem; display: block; }
+    .about-img-badge .badge-text span { color: #6b7280; font-size: 0.75rem; }
+    .about-stat-card {
+      position: absolute;
+      top: -1.25rem; right: -1.25rem;
+      background: var(--yellow);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      animation: float 4s ease-in-out infinite;
+    }
+    .about-stat-card .big { font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; color: #111; line-height: 1; }
+    .about-stat-card .small { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #333; margin-top: 2px; }
+
+    .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 2.5rem; }
+    .feature-item { display: flex; align-items: center; gap: 0.75rem; color: #d1d5db; font-size: 0.875rem; font-weight: 500; }
+    .about-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-ghost {
+      border: 1px solid #374151;
+      color: #d1d5db;
+      font-weight: 600;
+      padding: 1rem 2rem;
+      border-radius: var(--radius-full);
+      font-size: 1rem;
+      transition: all var(--transition);
+    }
+    .btn-ghost:hover { border-color: rgba(251,191,36,0.5); color: var(--white); background: rgba(251,191,36,0.06); }
+
+    /* ── REVIEWS ── */
+    #reviews { background: #0a0d14; position: relative; overflow: hidden; }
+    .reviews-glow {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      background: rgba(251,191,36,0.04);
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .review-card {
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+    .review-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .review-card.normal { background: var(--bg-card); border: 1px solid var(--border); }
+    .review-card.featured { background: rgba(251,191,36,0.08); border: 2px solid rgba(251,191,36,0.35); }
+    .review-badge {
+      position: absolute;
+      top: -0.75rem; left: 1.5rem;
+      background: var(--yellow);
+      color: #111;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.8rem;
+      border-radius: var(--radius-full);
+    }
+    .review-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+    .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+    .reviewer-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .reviewer-avatar.normal { background: #374151; color: var(--white); }
+    .reviewer-avatar.featured { background: var(--yellow); color: #111; }
+    .reviewer-name { color: var(--white); font-weight: 600; font-size: 0.9rem; }
+    .reviewer-time { color: #6b7280; font-size: 0.75rem; }
+    .review-stars { color: var(--yellow); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .review-text { color: #d1d5db; font-size: 0.875rem; line-height: 1.7; }
+    .reviews-footer { text-align: center; margin-top: 2.5rem; color: #6b7280; font-size: 0.875rem; }
+    .reviews-footer strong { color: var(--yellow); font-weight: 600; }
+
+    /* ── CONTACT ── */
+    #contact { background: #0e1218; position: relative; overflow: hidden; }
+    .contact-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(251,191,36,0.04);
+      filter: blur(100px);
+      pointer-events: none;
+    }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 960px; margin: 0 auto; align-items: center; position: relative; }
+    .contact-cards { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      text-decoration: none;
+    }
+    .contact-card:hover { border-color: rgba(251,191,36,0.4); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+    .contact-icon {
+      width: 48px; height: 48px;
+      border-radius: 0.875rem;
+      background: rgba(251,191,36,0.1);
+      border: 1px solid rgba(251,191,36,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow);
+      flex-shrink: 0;
+      transition: background var(--transition);
+    }
+    .contact-card:hover .contact-icon { background: rgba(251,191,36,0.18); }
+    .contact-icon svg { width: 22px; height: 22px; }
+    .contact-label { color: #6b7280; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
+    .contact-value { color: var(--white); font-weight: 600; font-size: 0.95rem; }
+    .contact-box {
+      background: rgba(251,191,36,0.08);
+      border: 1px solid rgba(251,191,36,0.25);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+    }
+    .contact-box h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 900; color: var(--white); margin-bottom: 1rem; }
+    .contact-box p { color: #9ca3af; line-height: 1.7; margin-bottom: 2rem; }
+    .contact-btns { display: flex; flex-direction: column; gap: 0.875rem; }
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      border: 1px solid rgba(74,222,128,0.35);
+      color: #4ade80;
+      font-weight: 600;
+      padding: 1rem;
+      border-radius: var(--radius-full);
+      font-size: 1rem;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+    .btn-wa:hover { border-color: rgba(74,222,128,0.6); background: rgba(74,222,128,0.06); }
+    .contact-note { text-align: center; color: #4b5563; font-size: 0.75rem; margin-top: 1.25rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0d14;
+      border-top: 1px solid #1e2433;
+      padding: 3rem 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 0.75rem; }
+    .footer-brand img { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(251,191,36,0.4); object-fit: cover; }
+    .footer-brand-name { color: var(--white); font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+    .footer-brand-sub { color: #6b7280; font-size: 0.75rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: #6b7280; font-size: 0.875rem; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--yellow); }
+    .footer-copy { color: #4b5563; font-size: 0.75rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-stat-card { top: -1rem; right: -0.75rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu.open { display: flex; }
+      .hero-img-overlay img { max-width: 80vw; opacity: 0.07; }
+      .hero-stats { gap: 1.2rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; gap: 1rem; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 4rem 0; }
+      .hero-h1 { font-size: 2.4rem; }
+      .hero-btns { flex-direction: column; }
+      .hero-btns a { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════ NAV ════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <img src="logo.png" alt="Phila Electrical Logo" class="nav-logo-img" />
+        <span class="nav-logo-text">Phila<span> Electrical</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="tel:0717265803" class="btn-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.09 6.09l1.06-.9a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Now
+        </a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#reviews" class="mobile-link">Reviews</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="tel:0717265803" class="btn-full">Call Now: 071 726 5803</a>
+  </div>
+</nav>
+
+<!-- ════════ HERO ════════ -->
+<section id="hero">
+  <div class="hero-bg" id="hero-bg">
+    <div class="hero-bg-base"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-glow1"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-glow3"></div>
+  </div>
+
+  <div class="hero-img-overlay">
+    <img src="logo.png" alt="" aria-hidden="true" />
+    <div class="hero-img-fade"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <div class="dot"></div>
+          <span>Licensed Electrician — KuGompo City</span>
+        </div>
+
+        <h1 class="hero-h1">
+          <span class="hero-text">Powering</span><br>
+          <span style="color:#fff">Your Home</span><br>
+          <span style="color:#fff">&amp; Business</span>
+        </h1>
+
+        <p class="hero-p">
+          Professional, reliable, and efficient electrical services in Cambridge Village and beyond.
+          Trusted by your community with a <em>5.0 star rating</em>.
+        </p>
+
+        <div class="hero-btns">
+          <a href="tel:0717265803" class="btn-cta-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.09 6.09l1.06-.9a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            071 726 5803
+          </a>
+          <a href="#services" class="btn-outline">
+            Our Services
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">5.0</div>
+            <div class="stat-lbl">Star Rating</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-lbl">Satisfaction</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <div class="stat-num">Fast</div>
+            <div class="stat-lbl">Response</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="hero-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════════ SERVICES ════════ -->
+<section id="services">
+  <div class="services-glow"></div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal">
+        <div class="section-divider"></div>
+        What We Offer
+        <div class="section-divider"></div>
+      </div>
+      <h2 class="section-title reveal d1">Electrical Services</h2>
+      <p class="section-sub reveal d2">From simple repairs to full installations — we handle it all with care, precision, and professionalism.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal d1">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Electrical Installations</h3>
+        <p>Full residential and commercial wiring, fitting, and setup done safely and to code.</p>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <h3>Fault Finding &amp; Repairs</h3>
+        <p>Rapid diagnosis and repair of electrical faults, tripping breakers, and power failures.</p>
+      </div>
+      <div class="service-card reveal d3">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Distribution Boards</h3>
+        <p>Upgrade, replace, or install new DB boards for safer, modern electrical systems.</p>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Outdoor &amp; Security Lighting</h3>
+        <p>Energy-efficient outdoor lighting, security lights, and sensor installations.</p>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <h3>Prepaid Meter Setup</h3>
+        <p>Installation and configuration of prepaid electricity meters for residential use.</p>
+      </div>
+      <div class="service-card reveal d3">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9-4.97 0-9-4.03-9-9 0-4.97 4.03-9 9-9 4.97 0 9 4.03 9 9z"/></svg>
+        </div>
+        <h3>Compliance Certificates</h3>
+        <p>Electrical compliance certificates (COC) for property sales and rental purposes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ ABOUT ════════ -->
+<section id="about">
+  <div class="about-dots"></div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="about-img-wrap">
+          <img src="logo.png" alt="Phila Electrical uniform" />
+          <div class="about-img-overlay"></div>
+          <div class="about-img-badge">
+            <div class="stars">★★★★★</div>
+            <div class="badge-text">
+              <strong>5.0 / 5.0</strong>
+              <span>Google Reviews — 100% Verified</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-stat-card">
+          <div class="big">100%</div>
+          <div class="small">Satisfaction</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-tag reveal">
+          <div class="section-divider"></div>
+          Who We Are
+        </div>
+        <h2 class="section-title reveal d1">Local Experts<br><span class="text-gradient">You Can Trust</span></h2>
+        <p class="section-sub reveal d2" style="max-width:100%; margin-left:0; margin-top: 1rem; margin-bottom: 1rem;">
+          Phila Electrical Pty (LTD) is your trusted local electrician based in Cambridge Village, KuGompo City. We bring professional-grade electrical skills directly to your doorstep.
+        </p>
+        <p class="reveal d3" style="color:#9ca3af; line-height:1.7; margin-bottom:2rem; font-size:0.95rem;">
+          Whether it's a quick repair, a full installation, or an emergency call-out — we show up on time, work cleanly, and leave your property safer than we found it.
+        </p>
+
+        <div class="about-features reveal d4">
+          <div class="feature-item"><span>⚡</span> Licensed &amp; Insured</div>
+          <div class="feature-item"><span>🕐</span> Fast Response Time</div>
+          <div class="feature-item"><span>📍</span> Cambridge Village Based</div>
+          <div class="feature-item"><span>✅</span> COC Certified Work</div>
+        </div>
+
+        <div class="about-btns reveal d5">
+          <a href="tel:0717265803" class="btn-cta-lg">071 726 5803</a>
+          <a href="tel:0768668147" class="btn-ghost">076 866 8147</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ REVIEWS ════════ -->
+<section id="reviews">
+  <div class="reviews-glow"></div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal">
+        <div class="section-divider"></div>
+        Client Reviews
+        <div class="section-divider"></div>
+      </div>
+      <h2 class="section-title reveal d1">What Our Clients Say</h2>
+      <div class="reveal d2" style="display:flex; align-items:center; justify-content:center; gap:0.75rem; margin-top:1rem;">
+        <div style="color:#fbbf24; font-size:1.5rem;">★★★★★</div>
+        <strong style="color:#fff; font-size:1.25rem;">5.0</strong>
+        <span style="color:#6b7280;">· Google Reviews</span>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card normal reveal d1">
+        <div class="review-header">
+          <div class="reviewer">
+            <div class="reviewer-avatar normal">P</div>
+            <div>
+              <div class="reviewer-name">Phumeza Mfono</div>
+              <div class="reviewer-time">a year ago</div>
+            </div>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" style="opacity:0.35; flex-shrink:0;">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Great service! Would highly recommend Phila Electrical for any electrical work. Efficient, clean, and professional."</p>
+      </div>
+
+      <div class="review-card featured reveal d2">
+        <div class="review-badge">Most Recent</div>
+        <div class="review-header">
+          <div class="reviewer">
+            <div class="reviewer-avatar featured">S</div>
+            <div>
+              <div class="reviewer-name">Sisanda Kutta</div>
+              <div class="reviewer-time">3 weeks ago</div>
+            </div>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" style="opacity:0.35; flex-shrink:0;">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Professional, Reliable and Efficient. 100% satisfied with the service. Will definitely be calling again for future work."</p>
+      </div>
+
+      <div class="review-card normal reveal d3">
+        <div class="review-header">
+          <div class="reviewer">
+            <div class="reviewer-avatar normal">A</div>
+            <div>
+              <div class="reviewer-name">Asanda</div>
+              <div class="reviewer-time">a year ago</div>
+            </div>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" style="opacity:0.35; flex-shrink:0;">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Very happy with the service received. The electrician was polite, punctual, and got the job done right the first time."</p>
+      </div>
+    </div>
+
+    <p class="reviews-footer reveal d4">
+      All reviews verified on <strong>Google Maps</strong> · 7 Taleni St, Cambridge Village, KuGompo City
+    </p>
+  </div>
+</section>
+
+<!-- ════════ CONTACT ════════ -->
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag reveal">
+        <div class="section-divider"></div>
+        Get In Touch
+        <div class="section-divider"></div>
+      </div>
+      <h2 class="section-title reveal d1">Ready to Get Started?</h2>
+      <p class="section-sub reveal d2">Contact us today for a free quote or to book a service call. We're available and ready to help.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <a href="tel:0717265803" class="contact-card reveal d1">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.09 6.09l1.06-.9a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Primary Number</div>
+            <div class="contact-value">071 726 5803</div>
+          </div>
+        </a>
+        <a href="tel:0768668147" class="contact-card reveal d2">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.09 6.09l1.06-.9a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Alternate Number</div>
+            <div class="contact-value">076 866 8147</div>
+          </div>
+        </a>
+        <a href="https://maps.google.com/?q=7+Taleni+St,Cambridge+Village,KuGompo+City" target="_blank" rel="noopener" class="contact-card reveal d3">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Our Location</div>
+            <div class="contact-value">7 Taleni St, Cambridge Village, KuGompo City, 5247</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="reveal-right">
+        <div class="contact-box">
+          <h3>Call Us Anytime</h3>
+          <p>Need an electrician today? Don't wait. Call or WhatsApp us directly — we offer fast response times and competitive rates throughout KuGompo City.</p>
+          <div class="contact-btns">
+            <a href="tel:0717265803" class="btn-cta-lg" style="justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.5 2 2 0 0 1 3.6 1.32h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.09 6.09l1.06-.9a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              071 726 5803
+            </a>
+            <a href="https://wa.me/27717265803" target="_blank" rel="noopener noreferrer" class="btn-wa">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 7.28 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              WhatsApp Us
+            </a>
+          </div>
+          <p class="contact-note">Cambridge Village · KuGompo City · 5247</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Logo" />
+        <div>
+          <div class="footer-brand-name">Phila Electrical Pty (LTD)</div>
+          <div class="footer-brand-sub">Licensed Electrician · KuGompo City</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy" id="footer-year"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── Year ───
+  document.getElementById('footer-year').textContent =
+    '© ' + new Date().getFullYear() + ' Phila Electrical Pty (LTD) · All rights reserved';
+
+  // ─── Navbar scroll ───
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ─── Hamburger menu ───
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link, .btn-full').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // ─── Parallax hero ───
+  const heroBg = document.getElementById('hero-bg');
+  window.addEventListener('scroll', () => {
+    if (heroBg) heroBg.style.transform = 'translateY(' + (window.scrollY * 0.35) + 'px)';
+  }, { passive: true });
+
+  // ─── Scroll reveal ───
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
